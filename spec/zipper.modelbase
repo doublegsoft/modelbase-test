@@ -9,6 +9,7 @@
 @entity
 @persistence(name='tn_mtr_readzip')
 @name(label='抄表拉链表', singular='meter_reading_zipper', plural='meter_reading_zippers')
+@temporal
 meter_reading_zipper<
 
   @persistence(name='readzipid')

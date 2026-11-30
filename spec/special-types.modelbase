@@ -34,6 +34,7 @@ account<
 
   @persistence(name='sts')
   @name(label='账户状态')
+  @transition
   status!: enum[AC:正常,SP:暂停,CL:销户],
   
   @persistence(name='tgs')
@@ -43,6 +44,10 @@ account<
   @persistence(name='pps')
   @name(label='扩展属性')
   props: { account_meta },
+  
+  @persistence(name='pacct')
+  @name(label='账户路径')
+  parent_account: path(&account(account_no)),
 
   @persistence(name='crttm')
   @name(label='创建时间')
@@ -62,4 +67,65 @@ account_meta<
   
   thumbs = 0: int
   
+>
+
+@entity
+@persistence(name='tn_bil_acctmsg')
+@name(label='客户账户', plural='account_messages')
+account_message<
+
+  @persistence(name='acctid')
+  @name(label='账户标识')
+  account!!: &account(id),
+
+  @persistence(name='seq')
+  @name(label='序号')
+  seq!!: sequence(account),
+
+  @persistence(name='msg')
+  @name(label='消息')
+  message!: string(200)
+>
+
+@entity
+@name(label='审计日志', plural='audit_logs')
+@persistence(name='tn_sys_auditlog')
+@ledger
+audit_log<
+
+  @persistence(name='adtlogid')
+  @name(label='审计日志标识')
+  id!!: long,
+
+  @persistence(name='txid')
+  @name(label='事务/批次号')
+  tx_id!: string(64),
+
+  @persistence(name='enttyp')
+  @name(label='实体类型')
+  entity_type!: string(64),
+
+  @persistence(name='entid')
+  @name(label='实体标识')
+  entity_id!: long,
+
+  @persistence(name='entver')
+  @name(label='模型版本')
+  schema_version!: int,
+
+  @persistence(name='cmd')
+  @name(label='业务动作')
+  command!: string(64),
+
+  @persistence(name='chg')
+  @name(label='变更结果')
+  changes!: string(4000),
+
+  @persistence(name='oprid')
+  @name(label='操作人标识')
+  operator_id!: string(64),
+
+  @persistence(name='occtm')
+  @name(label='发生时间')
+  occurred_time = now: datetime
 >
