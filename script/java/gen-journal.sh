@@ -5,8 +5,8 @@ export PROJBASE_JAR=/Users/christian/export/opt/projbase/protosys-plugin-projbas
 
 export OUTPUT_ROOT=out/java
 
-export SPEC=zipper
-export APPNAME=zipper
+export SPEC=journal
+export APPNAME=journal
 export NAMESPACE=biz.doublegsoft
 export MOBELBASE_MODEL=spec/$SPEC.modelbase
 export PROJECT_ROOT=$OUTPUT_ROOT/"$SPEC"-2.x

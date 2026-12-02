@@ -28,5 +28,5 @@ script/java/gen-bill.sh
 script/java/gen-thirdparty@feign.sh
 script/java/gen-custom-business.sh
 script/java/gen-special-types.sh
-script/java/gen-event-sourcing.sh
-script/java/gen-zipper.sh
+script/java/gen-journal.sh
+script/java/gen-temporal.sh

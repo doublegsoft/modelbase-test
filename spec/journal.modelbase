@@ -6,6 +6,7 @@
 @entity
 @persistence(name='tn_mtr_readlog')
 @name(label='抄表流水', singular='meter_reading_log', plural='meter_reading_logs')
+@journal
 meter_reading_log<
 
   @persistence(name='readlogid')
