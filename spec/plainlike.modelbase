@@ -45,6 +45,10 @@ first_object<
   @persistence(name='dur')
   @name(label='时长')
   duration: long,
+  
+  @persistence(name='amt')
+  @name(label='金额')
+  amount: number(12,4),
 
   @persistence(name='crttm')
   @name(label='创建时间')
@@ -104,6 +108,9 @@ third_object<
   @name(label='标题')
   title: string(500),
   
+  @persistence(name='totamt')
+  @name(label='总金额')
+  total_amount: number(12,4),
 
   @persistence(name='descr')
   @name(label='描述')
@@ -201,6 +208,10 @@ plainlike_object<
   @name(label='cognentid')
   @original(object='first_object', attribute='name')
   first_object_name: string(100),
+  
+  @name(label='金额')
+  @original(object='first_object', attribute='amount')
+  first_object_amount: number(12,4),
 
   @name(label='cognentid')
   @original(object='second_object', attribute='id')
@@ -217,6 +228,10 @@ plainlike_object<
   @name(label='cognentid')
   @original(object='third_object', attribute='name')
   third_object_name: string(100),
+  
+  @name(label='总金额')
+  @original(object='third_object', attribute='total_amount')
+  third_object_total_amount: number(12,4),
   
   @name(label='cognentid')
   @original(object='fourth_object', attribute='id')
